@@ -51,7 +51,9 @@ HAMMERSPOON_KEYS = {  # function bound to the key → (section, what it does)
     "summarizeAndNarrate": ("Ruby & narration", "Summarise the selection, then read it aloud"),
     "toggleConversationMode": ("Ruby & narration", "Conversation mode on / off"),
     "toggleRubySleepMode": ("Ruby & narration", "Ruby asleep / awake"),
-    "M.toggle": ("Screen", "Goodnight: black screen, desk lights off, Ruby asleep"),
+    "M.keyPressed": ("Screen", "Goodnight from 20:00 to 14:00; between 14:00 and 20:00 a 25-minute nap"),
+    "M.startNap": ("Screen", "A 25-minute nap at any hour"),
+    "M.toggle": ("Ruby & narration", "Whole-house sound on / off"),
     "M.saveTab": ("Screen", "Save the page in front to the lankar link inbox"),
     "M.saveWindow": ("Screen", "Save every tab of the front Chrome or Safari window to lankar, then close it"),
     "M.showResume": ("Screen", "List what you were in the middle of (lankar resume)"),
@@ -73,7 +75,7 @@ def karabiner_rows():
             keys.append(("Caps tap", "Escape (hold + key: the Caps Lock sheet)"))
             continue
         if desc.startswith("Loft fan: the F6"):
-            keys.append(("F6 key (two quick Ctrl taps)", "Loft fan on / off"))
+            keys.append(("F6 key", "Loft fan on / off (sends two quick Ctrl taps)"))
             continue
         if desc.startswith("Xbox"):
             continue  # its own sheet
@@ -95,6 +97,8 @@ def karabiner_rows():
     keys.append(("Volume keys", "Spotify volume down / up by 5"))
     keys.append(("Mute key", "Spotify to 0 and back"))
     keys.append(("Play/pause key", "Spotify only (never Chrome or VLC)"))
+    # people-panel reads this one straight from the keyboard (~/dotfiles/tools/people-panel/key.swift).
+    keys.append(("Crossed-out mic key", "Find a person: write, text, voice message, call"))
     return mouse, keys
 
 
