@@ -242,7 +242,8 @@ Method: EventViewer needs Input Monitoring enabled by hand (System Settings → 
 | Screenshot | Cmd+Shift+4 chord | only as that chord |
 | F7 (emoji) | Cmd+Ctrl+Space chord | only as that chord (also fires on a hand-typed chord) |
 | F6 (dictation icon) | two bare left Ctrl taps, about 75 ms apart | yes, as a double tap within 250 ms (in use, works) |
-| Mic mute | nothing shown in EventViewer (2026-11-15) | not bindable from here: handled in the keyboard's firmware or by Logitech software |
+| Mic mute | nothing shown in EventViewer (2026-11-15) | not through Karabiner; opens the people search, since `people-panel` asks the keyboard for it over Logitech's own protocol (HID++ feature 0x1B04, `~/dotfiles/tools/people-panel/key.swift`), which can hand over any top-row key except Easy-Switch |
+| Fn | nothing | no: asked the same way, the keyboard refuses to report it (2026-12-13) |
 | Other top-row keys | not measured | unknown |
 | F1–F3 (Easy-Switch) | nothing; the keyboard switches Bluetooth device itself | no |
 | Backlight | nothing seen | no |
